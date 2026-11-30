@@ -140,7 +140,11 @@ BEGIN
     RAISE NOTICE 'Bronze Layer Load Complete in % seconds', 
     EXTRACT(EPOCH FROM (v_batch_end - v_batch_start));
 
-EXCEPTION WHEN OTHERS THEN
-    RAISE NOTICE 'ERROR: %', SQLERRM;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Bronze load failed. SQLSTATE: %, Error: %',
+            SQLSTATE, SQLERRM;
+
+        RAISE;
 END;
 $$;
